@@ -35,14 +35,14 @@ Alla tester skrivs med xUnit. Vi gör inte systemtest eller acceptanstest, efter
 
 ## Spårbarhet
 
-- T1: en okänd resa ger TripNotFound och ingen betalning (B)
-- T2: en redan avslutad resa ger AlreadyEnded och ingen betalning (B)
-- T3: priset vid 0, 59, 60, 61 och 1080 sekunder samt sekundbråk (C)
-- T4: en lyckad betalning ger Completed, resan sparas med sluttid och pris och betalningen görs exakt en gång (D)
-- T5: en misslyckad betalning ger PaymentFailed och resan sparas inte som avslutad (D)
-- T6: en sluttid före starttiden ger InvalidTrip och ingen betalning (E)
+- T1: en okänd resa ger TripNotFound och ingen betalning. TripServiceT1T2Tests (B)
+- T2: en avslutad resa ger AlreadyEnded och ingen betalning. TripServiceT1T2Tests (B)
+- T3: priset vid 0, 59, 60, 61 och 1080 sekunder samt sekundbråk. TripServiceT3Tests (C)
+- T4: en lyckad betalning ger Completed och görs exakt en gång. TripServiceT4T5Tests (D)
+- T5: en misslyckad betalning ger PaymentFailed och resan kan avslutas igen. TripServiceT4T5Tests (D)
+- T6: en sluttid före starttiden ger InvalidTrip och ingen betalning. TripServiceT6Tests (E)
 
-Integrationstestet går igenom hela flödet och täcker T4 och T2 tillsammans.
+Integrationstestet TripServiceIntegrationTests går igenom hela flödet och täcker T2, T4 och T5.
 
 ## Miljö och data
 
