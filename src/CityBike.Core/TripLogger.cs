@@ -21,6 +21,6 @@ public class TripLogger
 
     public void Fail()
     {
-        throw new Exception("Något gick fel");
+        throw new InvalidOperationException("Något gick fel");
     }
 }

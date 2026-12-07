@@ -26,4 +26,12 @@ public class TripLoggerTests
 
         Assert.Equal(expected, result);
     }
+
+        [Fact]
+    public void Fail_ThrowsInvalidOperationException()
+    {
+        var logger = new TripLogger();
+
+        Assert.Throws<InvalidOperationException>(() => logger.Fail());
+    }
 }
