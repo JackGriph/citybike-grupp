@@ -1,7 +1,7 @@
 # Kodanalys av CityBike.Core
  
 ## Före
-Antal varningar: 42
+Antal varningar: 21
  
 ## Prioritering
 Regel-id: CS8602
