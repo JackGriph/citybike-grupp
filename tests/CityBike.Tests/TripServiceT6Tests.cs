@@ -55,6 +55,6 @@ public class TripServiceT6Tests : TripServiceTestBase
 
         EndTripResult result = Service.EndTrip(1);
 
-        Assert.NotEqual(EndTripResult.InvalidTrip, result);
+        Assert.Equal(EndTripResult.Completed, result);
     }
 }
