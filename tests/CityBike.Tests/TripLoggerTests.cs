@@ -13,4 +13,17 @@ public class TripLoggerTests
 
         Assert.Equal("okänd kund cyklade i 120 sekunder", result);
     }
+
+    [Theory]
+    [InlineData("90", 90)]
+    [InlineData("abc", 0)]
+    [InlineData("", 0)]
+    public void ParseSeconds_ReturnsNumberOrZero(string text, int expected)
+    {
+        var logger = new TripLogger();
+
+        int result = logger.ParseSeconds(text);
+
+        Assert.Equal(expected, result);
+    }
 }

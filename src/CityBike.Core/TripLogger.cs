@@ -8,19 +8,15 @@ public class TripLogger
     public string Describe(string? customerName, int seconds)
     {
         string name = customerName?.Trim() ?? "okänd kund";
-        LastMessage = string.Format(CultureInfo.InvariantCulture, "{0} cyklade i {1} sekunder", name, seconds);        return LastMessage;
+        LastMessage = string.Format(CultureInfo.InvariantCulture, "{0} cyklade i {1} sekunder", name, seconds);        
+        return LastMessage;
     }
 
     public int ParseSeconds(string text)
     {
-        try
-        {
-            return int.Parse(text);
-        }
-        catch (Exception)
-        {
-            return 0;
-        }
+        return int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int seconds)
+            ? seconds
+            : 0;
     }
 
     public void Fail()
