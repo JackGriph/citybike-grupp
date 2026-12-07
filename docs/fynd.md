@@ -15,3 +15,12 @@ Test: TripServiceT6Tests.EndTrip_EndHalfSecondBeforeStart_ReturnsInvalidTripAndD
 Beskrivning: När sluttiden är en halv sekund före starttiden avrundas tiden till 0 sekunder. EndTrip returnerar Completed och kunden debiteras 10 kr för en ogiltig resa.
 Allvar: hög
 Status: öppen
+
+## F3: Misslyckad betalning sparar resan som avslutad
+Regel: T5
+Hittat av: Jelal (E)
+Test: TripServiceIntegrationTests.EndTrip_PaymentFailsThenSucceeds_ReturnsPaymentFailedThenCompleted
+Beskrivning: När betalningen misslyckas sparas resan ändå med sluttid och pris. Ett nytt försök ger AlreadyEnded i stället för Completed, så resan kan inte betalas och avslutas igen.
+Allvar: hög
+Status: öppen
+
