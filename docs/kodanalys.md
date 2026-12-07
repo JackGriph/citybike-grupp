@@ -44,7 +44,39 @@ Skäl: Bryter inget. Att göra metoderna static skulle kräva att alla tester sk
 Antal varningar: 7 (före 21)
  
 ## Kodtäckning
-Före: 
-Efter: 
+Summary
+  Generated on: 07/12/2026 - 5:42:18 PM
+  Coverage date: 07/12/2026 - 5:41:24 PM
+  Parser: Cobertura
+  Assemblies: 1
+  Classes: 11
+  Files: 11
+  Line coverage: 96.4%
+  Covered lines: 163
+  Uncovered lines: 6
+  Coverable lines: 169
+  Total lines: 286
+  Branch coverage: 93.5% (58 of 62)
+  Covered branches: 58
+  Total branches: 62
+  Method coverage: 92% (23 of 25)
+  Full method coverage: 88% (22 of 25)
+  Covered methods: 23
+  Fully covered methods: 22
+  Total methods: 25
+
+CityBike.Core                            96.4%
+  CityBike.Core.AgeValidator              100%
+  CityBike.Core.Bike                      100%
+  CityBike.Core.BookingService            100%
+  CityBike.Core.EmailValidator            100%
+  CityBike.Core.InMemoryTripRepository    100%
+  CityBike.Core.PriceCalculator          72.7%
+  CityBike.Core.ReceiptHelper             100%
+  CityBike.Core.SystemClock                 0%
+  CityBike.Core.Trip                      100%
+  CityBike.Core.TripLogger                100%
+  CityBike.Core.TripService              92.8%
  
 ## Reflektion
+Viktigast var CS8602, eftersom Describe kraschade när kundnamnet saknades. Minst användbar var CA1822, som stod för 6 av 21 varningar utan att peka på något riktigt fel. Täckningen visade att nästan all kod körs, men inte att testerna är bra. PriceCalculator låg till exempel på 72,7 % fast all logik var testad. Analysen borde köras automatiskt vid varje pull request.
