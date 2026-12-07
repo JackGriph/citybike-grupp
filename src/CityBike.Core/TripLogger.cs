@@ -1,3 +1,4 @@
+using System.Globalization;
 namespace CityBike.Core;
 
 public class TripLogger
@@ -7,8 +8,7 @@ public class TripLogger
     public string Describe(string? customerName, int seconds)
     {
         string name = customerName?.Trim() ?? "okänd kund";
-        LastMessage = string.Format("{0} cyklade i {1} sekunder", name, seconds);
-        return LastMessage;
+        LastMessage = string.Format(CultureInfo.InvariantCulture, "{0} cyklade i {1} sekunder", name, seconds);        return LastMessage;
     }
 
     public int ParseSeconds(string text)
