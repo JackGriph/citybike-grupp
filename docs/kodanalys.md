@@ -38,7 +38,7 @@ Regel-id: CA1822
 Var: PriceCalculator, AgeValidator, EmailValidator, ReceiptHelper och TripLogger
 Vad det betyder: Metoden använder inga instansdata och kan göras static.
 Beslut: undertrycka
-Skäl: Bryter inget. Att göra metoderna static skulle kräva att alla tester skrivs om.
+Skäl: Skäl: Bryter inget. Att göra metoderna static skulle kräva att alla tester skrivs om. Därför sänker vi allvarlighetsgraden till suggestion i .editorconfig i stället för att ändra koden.
  
 ## Efter
 Antal varningar: 

@@ -1,0 +1,6 @@
+root = true
+
+[*.cs]
+# Skäl: metoderna använder inte instansdata, men att göra dem static
+# skulle kräva att alla tester skrivs om.
+dotnet_diagnostic.CA1822.severity = suggestion
