@@ -23,6 +23,8 @@ dotnet test tests/CityBike.Tests
 dotnet test tests/CityBike.Api.Tests
 ```
 
+Kör kommandona med sökväg. `dotnet test` utan sökväg fungerar inte i rotmappen eftersom repot saknar en solution-fil.
+
 - `tests/CityBike.Tests`: enhetstester och komponentintegrationstester med xUnit och Moq
 - `tests/CityBike.Api.Tests`: integrationstester mot API:et med WebApplicationFactory
 
@@ -36,7 +38,7 @@ dotnet run --project src/CityBike.Api
 
 API:et startar på `http://localhost:5177`. Webbläsaren som öppnas visar 404 på startsidan, vilket är normalt. Stoppa API:et med Ctrl + C.
 
-Kontrollera att API:et fungerar genom att öppna `http://localhost:5177/api/price?seconds=61` i webbläsaren. Svaret ska visa priset 15 kr.
+Kontrollera att API:et fungerar genom att öppna `http://localhost:5177/api/price?seconds=61` i webbläsaren. Svaret ska vara `{"seconds":61,"price":15.00}`, alltså 15 kr.
 
 Admin-endpointen `/api/admin/customers` kräver headern `X-Api-Key`. Utan den svarar API:et 401 Unauthorized, vilket är avsiktligt.
 
