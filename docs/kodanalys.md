@@ -39,6 +39,30 @@ Var: PriceCalculator, AgeValidator, EmailValidator, ReceiptHelper och TripLogger
 Vad det betyder: Metoden använder inga instansdata och kan göras static.
 Beslut: undertrycka
 Skäl: Bryter inget. Att göra metoderna static skulle kräva att alla tester skrivs om. Därför sänker vi allvarlighetsgraden till suggestion i .editorconfig i stället för att ändra koden.
+
+Regel-id: CS0219
+Var: TripLogger.Describe
+Vad det betyder: Variabeln unused får ett värde men används aldrig.
+Beslut: åtgärda
+Skäl: Död kod som gör metoden svårare att läsa. Raden togs bort.
+
+Regel-id: CA1062
+Var: TripLogger.Describe och InMemoryTripRepository (Add, Save)
+Vad det betyder: Ett argument används utan att först kontrolleras mot null.
+Beslut: åtgärda i TripLogger, planera i InMemoryTripRepository
+Skäl: I TripLogger försvann varningen när CS8602 rättades. InMemoryTripRepository används bara i tester och rörs inte förrän TripService rättas i lektion 7.
+
+Regel-id: CA1307
+Var: EmailValidator (3) och ReceiptHelper (1)
+Vad det betyder: Contains och IndexOf anropas utan StringComparison.
+Beslut: planera
+Skäl: Sökningarna gäller tecken som @ och punkt, där resultatet blir rätt oavsett jämförelse. Det gör koden tydligare men rättar inget fel.
+
+Regel-id: CA1847
+Var: ReceiptHelper
+Vad det betyder: string.Contains(string) används för ett enda tecken, där Contains(char) är snabbare.
+Beslut: planera
+Skäl: Liten prestandavinst i en metod som anropas sällan. Kan rättas tillsammans med CA1307.
  
 ## Efter
 Antal varningar: 7 (före 21)
@@ -79,4 +103,4 @@ CityBike.Core                            96.4%
   CityBike.Core.TripService              92.8%
  
 ## Reflektion
-Viktigast var CS8602, eftersom Describe kraschade när kundnamnet saknades. Minst användbar var CA1822, som stod för 6 av 21 varningar utan att peka på något riktigt fel. Täckningen visade att nästan all kod körs, men inte att testerna är bra. PriceCalculator låg till exempel på 72,7 % fast all logik var testad. Analysen borde köras automatiskt vid varje pull request.
+Viktigast var CS8602, eftersom Describe kraschade när kundnamnet saknades. Minst användbar var CA1822, som stod för 6 av 21 varningar utan att peka på något riktigt fel. Täckningen visade att nästan all kod körs, men inte att testerna är bra. PriceCalculator låg till exempel på 72,7 %, men de tre otäckta raderna var const-deklarationer som coverlet räknar men som aldrig körs. Själva metoden Calculate var helt täckt. Analysen borde köras automatiskt vid varje pull request.
