@@ -27,7 +27,7 @@ Status: öppen
 ## F4: Sekundbråk räknas inte som påbörjad minut
 Regel: T3
 Hittat av: Dalmar
-Test: TripServiceT3Tests.EndTrip_PrisetFoljerP1TillP3
+Test: TripServiceT3Tests.EndTrip_PriceFollowsP1ToP3 (fallen 0,5 s och 60,5 s)
 Beskrivning: Delar av en sekund tas bort när priset beräknas. 0,5 sekunder resulterar i 10,00 kr istället för 12,50 kr, och 60,5 sekunder ger 12,50 kr istället för 15,00 kr. Kunden faktureras för en lägre summa.
 Allvar: medel
 Status: öppen

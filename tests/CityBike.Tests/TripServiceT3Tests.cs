@@ -16,22 +16,23 @@ public class TripServiceT3Tests : TripServiceTestBase
     [InlineData(60_500, 15.00, Skip = "Bugg F4: sekundbråk räknas inte som påbörjad minut, se docs/fynd.md")] // 60,5 s: sekundbråk efter hel minut ger 2 minuter
     [InlineData(61_000, 15.00)]     // 61 s: 2 påbörjade minuter
     [InlineData(1_080_000, 55.00)]  // 1080 s = 18 min: 10 + 18 x 2,50
+    [InlineData(5_700_000, 247.50)] // 95 min: 10 + 95 x 2,50, precis under taket
     [InlineData(5_760_000, 250.00)] // 96 min: exakt maxpris
     [InlineData(5_820_000, 250.00)] // 97 min: maxpriset gäller
     [InlineData(6_000_000, 250.00)] // 100 min: 10 + 250 = 260, taket P3 ger 250
-    public void EndTrip_PrisetFoljerP1TillP3(int millisekunder, double forvantatPris)
+    public void EndTrip_PriceFollowsP1ToP3(int milliseconds, double expectedPrice)
     {
         // Arrange
         var trip = GivenTrip();
-        GivenNow(TimeSpan.FromMilliseconds(millisekunder));
+        GivenNow(TimeSpan.FromMilliseconds(milliseconds));
         Payments.Setup(p => p.Charge(It.IsAny<int>(), It.IsAny<decimal>())).Returns(true);
-        var forvantat = (decimal)forvantatPris;
+        var expected = (decimal)expectedPrice;
 
         // Act
         Service.EndTrip(trip.Id);
 
         // Assert
-        Assert.Equal(forvantat, trip.Price);
-        Payments.Verify(p => p.Charge(trip.CustomerId, forvantat), Times.Once);
+        Assert.Equal(expected, trip.Price);
+        Payments.Verify(p => p.Charge(trip.CustomerId, expected), Times.Once);
     }
 }
