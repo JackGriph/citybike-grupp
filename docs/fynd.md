@@ -20,6 +20,7 @@ Status: öppen
 Regel: T5
 Hittat av: Jelal (E)
 Test: TripServiceIntegrationTests.EndTrip_PaymentFailsThenSucceeds_ReturnsPaymentFailedThenCompleted
+Test: (enhetstest) TripServiceT4T5Tests.EndTrip_FailedPayment_DoesNotSaveTripAsEnded, hittat av Chloe (D)
 Beskrivning: När betalningen misslyckas sparas resan ändå med sluttid och pris. Ett nytt försök ger AlreadyEnded i stället för Completed, så resan kan inte betalas och avslutas igen.
 Allvar: hög
 Status: öppen
