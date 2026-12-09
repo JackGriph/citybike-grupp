@@ -28,7 +28,7 @@ Kör kommandona med sökväg. `dotnet test` utan sökväg fungerar inte i rotmap
 - `tests/CityBike.Tests`: enhetstester och komponentintegrationstester med xUnit och Moq
 - `tests/CityBike.Api.Tests`: integrationstester mot API:et med WebApplicationFactory
 
-Alla tester ska vara gröna. Fynden som testerna hittade finns i [docs/fynd.md](docs/fynd.md) och är rättade.
+Alla tester ska vara gröna. Fynden som testerna hittade finns i [docs/fynd.md](docs/fynd.md) och är rättade. Nya buggar markeras med `Skip` i testet och skrivs in i docs/fynd.md.
 
 ## Starta API:et
 
