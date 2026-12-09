@@ -34,6 +34,14 @@ public class TripService
         }
 
         DateTime now = _clock.UtcNow;
+
+        // F1 och F2: en sluttid före starttiden är ogiltig (T6).
+        // Kontrollen görs innan priset räknas ut och innan betalningen.
+        if (now < trip.StartedAtUtc)
+        {
+            return EndTripResult.InvalidTrip;
+        }
+
         int seconds = (int)Math.Ceiling((now - trip.StartedAtUtc).TotalSeconds); // Avrundar upp till närmaste sekund
         decimal price = _priceCalculator.Calculate(seconds);
 
