@@ -10,10 +10,10 @@ public class TripServiceT3Tests : TripServiceTestBase
 {
     [Theory]
     [InlineData(0, 10.00)]          // 0 s: ingen påbörjad minut, bara upplåsning
-    [InlineData(500, 12.50, Skip = "Bugg F4: sekundbråk räknas inte som påbörjad minut, se docs/fynd.md")]  // 0,5 s: sekundbråk räknas som påbörjad minut
+    [InlineData(500, 12.50)]        // 0,5 s: sekundbråk räknas som påbörjad minut
     [InlineData(59_000, 12.50)]     // 59 s: 1 påbörjad minut
     [InlineData(60_000, 12.50)]     // 60 s: exakt 1 minut
-    [InlineData(60_500, 15.00, Skip = "Bugg F4: sekundbråk räknas inte som påbörjad minut, se docs/fynd.md")] // 60,5 s: sekundbråk efter hel minut ger 2 minuter
+    [InlineData(60_500, 15.00)]     // 60,5 s: sekundbråk efter hel minut ger 2 minuter
     [InlineData(61_000, 15.00)]     // 61 s: 2 påbörjade minuter
     [InlineData(1_080_000, 55.00)]  // 1080 s = 18 min: 10 + 18 x 2,50
     [InlineData(5_700_000, 247.50)] // 95 min: 10 + 95 x 2,50, precis under taket
