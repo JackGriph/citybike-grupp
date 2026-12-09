@@ -28,7 +28,7 @@ Kör kommandona med sökväg. `dotnet test` utan sökväg fungerar inte i rotmap
 - `tests/CityBike.Tests`: enhetstester och komponentintegrationstester med xUnit och Moq
 - `tests/CityBike.Api.Tests`: integrationstester mot API:et med WebApplicationFactory
 
-Alla tester ska vara gröna eller hoppade. Hoppade tester (`Skip`) har ett fynd i [docs/fynd.md](docs/fynd.md).
+Alla tester ska vara gröna. Fynden som testerna hittade finns i [docs/fynd.md](docs/fynd.md) och är rättade.
 
 ## Starta API:et
 
@@ -48,7 +48,7 @@ Admin-endpointen `/api/admin/customers` kräver headern `X-Api-Key`. Utan den sv
 - `src/CityBike.Api`: Web API med endpoints för pris, cyklar och admin
 - `tests/CityBike.Tests`: enhetstester och komponentintegrationstester
 - `tests/CityBike.Api.Tests`: integrationstester mot API:et
-- `docs/`: [testplan](docs/testplan.md), [teamregler](docs/teamregler.md) och [fynd](docs/fynd.md)
+- `docs/`: [testplan](docs/testplan.md), [teamregler](docs/teamregler.md), [fynd](docs/fynd.md) och [kodanalys](docs/kodanalys.md)
 
 ## Arbetssätt
 
