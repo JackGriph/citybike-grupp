@@ -55,7 +55,7 @@ public class TripServiceT4T5Tests : TripServiceTestBase
         Assert.Equal(EndTripResult.PaymentFailed, result);
     }
 
-    [Fact(Skip = "Bugg F3: resan sparas som avslutad trots misslyckad betalning, se docs/fynd.md")]
+    [Fact]
     public void EndTrip_FailedPayment_DoesNotSaveTripAsEnded()
     {
         Trip trip = GivenTrip();

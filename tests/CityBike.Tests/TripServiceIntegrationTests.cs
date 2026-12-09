@@ -46,7 +46,7 @@ public class TripServiceIntegrationTests
     }
 
 
-    [Fact(Skip = "Bugg F3: misslyckad betalning sparar resan som avslutad, se docs/fynd.md")]
+    [Fact]
     public void EndTrip_PaymentFailsThenSucceeds_ReturnsPaymentFailedThenCompleted()
     {
         _clock.UtcNow = Start.AddMinutes(5).AddSeconds(30);
