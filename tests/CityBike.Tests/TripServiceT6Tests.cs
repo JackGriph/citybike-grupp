@@ -6,7 +6,7 @@ namespace CityBike.Tests;
 // T6: En sluttid före starttiden ger InvalidTrip och ingen betalning.
 public class TripServiceT6Tests : TripServiceTestBase
 {
-    [Fact(Skip = "Bugg F1: sluttid före start kastar undantag i stället för InvalidTrip, se docs/fynd.md")]
+    [Fact]
     public void EndTrip_EndFiveMinutesBeforeStart_ReturnsInvalidTrip()
     {
         GivenTrip();
@@ -32,7 +32,7 @@ public class TripServiceT6Tests : TripServiceTestBase
         Assert.Null(trip.EndedAtUtc);
     }
 
-    [Fact(Skip = "Bugg F2: sluttid en halv sekund före start ger Completed och tar betalt, se docs/fynd.md")]
+    [Fact]
     public void EndTrip_EndHalfSecondBeforeStart_ReturnsInvalidTripAndDoesNotCharge()
     {
         GivenTrip();
