@@ -57,17 +57,18 @@ All data är påhittad. TripServiceTestBase skapar en resa med Id 1, cykel 7 och
 
 ## Roller och tidplan
 
-- A, JackGriph: repot, TripService och testbasen. Granskar B:s testplan och E:s pull request.
+- A, JackGriph: repot, TripService, testbasen, API:et och kodanalysen. Granskar B:s testplan och E:s pull request.
 - B, ThanosMakedas: testplanen och tester för T1 och T2. Granskar A:s pull requests.
 - C, dalmaraliabdi10-art: tester för T3. Granskar B:s test-PR.
-- D, nkmchloe4-cmd: docs/fynd.md och tester för T4 och T5. Granskar C:s pull request.
+- D, nkmchloe4-cmd: docs/fynd.md, README och tester för T4 och T5. Granskar C:s pull request.
 - E, jelalqaiumi: tester för T6 och integrationstestet. Granskar D:s pull request.
 
 Tidplan:
 1. Klart: TripService, testbasen och docs/fynd.md finns på main.
 2. Testplanen godkänns av gruppen och slås ihop.
 3. Alla skriver sina tester i egna grenar och pull requests.
-4. 10 december: redovisning.
+4. Lektion 7: F1 till F4 rättas.
+5. 10 december: redovisning och opponering av Gruppen Atlaz .
 
 ## Regelverk
 
